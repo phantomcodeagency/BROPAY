@@ -1,0 +1,6 @@
+{
+  "name": "BRO OTP",
+  "description": "Real-time Android SMS & OTP forwarding bridge to a built-in Telegram Bot and Group/Channel in Kotlin & Jetpack Compose.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
