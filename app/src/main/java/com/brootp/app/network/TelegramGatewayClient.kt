@@ -43,8 +43,12 @@ class TelegramGatewayClient(
     private val jsonMediaType = "application/json; charset=utf-8".toMediaType()
 
     fun isBuiltInGatewayConfigured(): Boolean {
-        return BuildConfig.TELEGRAM_BOT_TOKEN.isNotBlank() &&
-            BuildConfig.TELEGRAM_CHAT_ID.isNotBlank()
+        val token = BuildConfig.TELEGRAM_BOT_TOKEN.trim()
+        val chatId = BuildConfig.TELEGRAM_CHAT_ID.trim()
+        return token.isNotBlank() &&
+            token != "UNCONFIGURED" &&
+            chatId.isNotBlank() &&
+            chatId != "UNCONFIGURED"
     }
 
     suspend fun getGatewayStatus(): GatewayStatus {

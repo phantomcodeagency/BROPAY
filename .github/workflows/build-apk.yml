@@ -36,14 +36,14 @@ jobs:
           ADMIN_SECURITY_QUESTION: ${{ secrets.ADMIN_SECURITY_QUESTION }}
           ADMIN_SECURITY_ANSWER: ${{ secrets.ADMIN_SECURITY_ANSWER }}
         run: |
-          {
-            echo "TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN}"
-            echo "TELEGRAM_CHAT_ID=${TELEGRAM_CHAT_ID}"
-            echo "ADMIN_USER_ID=${ADMIN_USER_ID}"
-            echo "ADMIN_PASSWORD=${ADMIN_PASSWORD}"
-            echo "ADMIN_SECURITY_QUESTION=${ADMIN_SECURITY_QUESTION}"
-            echo "ADMIN_SECURITY_ANSWER=${ADMIN_SECURITY_ANSWER}"
-          } > .env
+          : > .env
+          [ -n "$TELEGRAM_BOT_TOKEN" ] && echo "TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN}" >> .env
+          [ -n "$TELEGRAM_CHAT_ID" ] && echo "TELEGRAM_CHAT_ID=${TELEGRAM_CHAT_ID}" >> .env
+          [ -n "$ADMIN_USER_ID" ] && echo "ADMIN_USER_ID=${ADMIN_USER_ID}" >> .env
+          [ -n "$ADMIN_PASSWORD" ] && echo "ADMIN_PASSWORD=${ADMIN_PASSWORD}" >> .env
+          [ -n "$ADMIN_SECURITY_QUESTION" ] && echo "ADMIN_SECURITY_QUESTION=${ADMIN_SECURITY_QUESTION}" >> .env
+          [ -n "$ADMIN_SECURITY_ANSWER" ] && echo "ADMIN_SECURITY_ANSWER=${ADMIN_SECURITY_ANSWER}" >> .env
+          true
 
       - name: Decode Signing Keystore (when configured)
         env:

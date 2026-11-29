@@ -28,11 +28,16 @@ class AdminAuthManager(private val preferences: RelayPreferences) {
 
     private val secureRandom = SecureRandom()
 
+    private fun String.isConfiguredOverride(): Boolean {
+        val trimmed = trim()
+        return trimmed.isNotBlank() && trimmed != "UNCONFIGURED"
+    }
+
     fun hasBuildTimeOverride(): Boolean {
-        return BuildConfig.ADMIN_USER_ID.isNotBlank() &&
-            BuildConfig.ADMIN_PASSWORD.isNotBlank() &&
-            BuildConfig.ADMIN_SECURITY_QUESTION.isNotBlank() &&
-            BuildConfig.ADMIN_SECURITY_ANSWER.isNotBlank()
+        return BuildConfig.ADMIN_USER_ID.isConfiguredOverride() &&
+            BuildConfig.ADMIN_PASSWORD.isConfiguredOverride() &&
+            BuildConfig.ADMIN_SECURITY_QUESTION.isConfiguredOverride() &&
+            BuildConfig.ADMIN_SECURITY_ANSWER.isConfiguredOverride()
     }
 
     fun isConfigured(settings: RelaySettings): Boolean {
